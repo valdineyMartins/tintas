@@ -5,58 +5,206 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tintas - Catálogos e Manuais</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* ESTILOS DA TELA DE LOGIN */
+        #tela-login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-family: Arial, sans-serif;
+        }
+
+        .caixa-login {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 350px;
+        }
+
+        .caixa-login h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 22px;
+        }
+
+        .caixa-login p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .caixa-login input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .caixa-login button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .caixa-login button:hover {
+            background-color: #004494;
+        }
+
+        #mensagem-erro {
+            color: #d9534f;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Esconde o conteúdo do site até o login ser feito */
+        #conteudo-site {
+            display: none;
+        }
+
+        .foto-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 15px auto;
+            border: 3px solid #ccc;
+            background-color: #f0f0f0;
+        }
+    </style>
 </head>
 <body>
-    
-    <!-- MENU DE NAVEGAÇÃO -->
-    <nav>
-        <ul>
-            <li><a href="index.html">Início</a></li>
-            <li><a href="catalogos.html">Catálogos</a></li>    
-             <li><a href="https://valdineymartins.github.io/pintores/" target="_blank">Pintores</a></li> 
-            <li><a href="aprender.html">Aprender</a></li>        
-        </ul>
-    </nav>
 
-    <main>
-        <!-- BARRA DE BOTÕES — ESTILO IGUAL AO MENU -->
-        <div class="o_que_vender">
-            <h2>O que seu cliente deseja?</h2>
-            <div class="grupo">
-                <a href="https://drive.google.com/file/d/1LC2dZ9l42vW2HPmPMN5E8ZG_dCpvs021/view?usp=drive_link" target="_blank">
-                    <button>Tintas <br>Para Paredes</button>
-                </a>
-    
-                <a href="https://drive.google.com/file/d/1go24fRcoDdsHUYyZklCgXs_LfBrAoYZ8/view?usp=sharing" target="_blank">
-                    <button>Tintas e resinas <br> p/ pisos porosos</button>
-                </a>
-                <a href="https://drive.google.com/file/d/1oBl-8DFOD0hoOFboeTwlZXruDD5tH_Yu/view?usp=sharing" target="_blank">
-                    <button>Esmaltes <br> p/madeiras e metais</button>
-                </a>
-                <a href="https://drive.google.com/file/d/1fiN9iNbe45QetBvSgBV3jiOyTvfuYQmL/view?usp=sharing" target="_blank">
-                    <button>Vernizes e comp <br> p/ madeiras</button>          
-                </a>
-               
-                <a href="https://www.coral.com.br/pt/paletas-de-cork" target="_blank">
-                    <button>Leque de cores <br> (Coral)</button>          
-                </a>
-            </div>
+    <!-- TELA DE LOGIN -->
+    <div id="tela-login">
+        <div class="caixa-login">
+            <h2>Acesso Restrito</h2>
+            
+            <!-- Espaço para o Avatar -->
+            <img src="logo_tintas.png" alt="Foto de Avatar" class="foto-avatar">
+            
+            <p>Digite a senha para acessar os catálogos e manuais.</p>
+            <input type="password" id="campo-senha" placeholder="Digite a senha" onkeypress="verificarEnter(event)">
+            <button onclick="validarSenha()">Entrar</button><br><br>
+            
+            <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
+                Solicitar acesso <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
+            </a>
+            <p id="mensagem-erro">Senha incorreta. Tente novamente.</p>
         </div>
+    </div> <!-- <-- TAG DE FECHAMENTO ADICIONADA AQUI -->
 
-        <!-- DESTAQUES / IMAGENS -->
-        <section class="destaques">
-            <img src="https://images.akzonobel.com/akzonobel-flourish/coral/br/pt/coral-decora/banner-desktop-1900x765.jpg?impolicy=.auto&imwidth=1900" alt="Banner Coral Decora"> 
-            <img src="https://images.akzonobel.com/akzonobel-flourish/coral/homepage/coralmaster-desktop-600X337.png?impolicy=.auto&imwidth=600" alt="CoralMaster">
-            <img src="https://scontent.frvd4-1.fna.fbcdn.net/v/t39.30808-6/476351313_1276405983547331_7690194998540222121_n.jpg?stp=dst-jpg_tt6&cstp=mx828x724&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=o8rhlSXUcr8Q7kNvwGVRkE6&_nc_oc=AdoyCDm6jBiPh_Jw-xuVBC3kaLCexNYbd79Y27MPl-JYAP65Nz3riugP5A8akc2tUGI&_nc_zt=23&_nc_ht=scontent.frvd4-1.fna&_nc_gid=VJ8wQzMPtD7r7oBvyyDFqQ&_nc_ss=7b289&oh=00_AQOx7d29KBT-E8xt3lVebPwPf4-DdkOHNLiHpcfqsKPsEw&oe=6AD011B5">
-        </section>   
-    </main>
+    <!-- CONTEÚDO ORIGINAL DO SITE -->
+    <div id="conteudo-site">
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="catalogos.html">Catálogos</a></li>    
+                <li><a href="https://valdineymartins.github.io/pintores/" target="_blank">Pintores</a></li> 
+                <li><a href="aprender.html">Aprender</a></li> 
+                <li><a href="campanhas.html">Campanhas</a></li>        
+            </ul>
+        </nav>
 
-    <!-- RODAPÉ -->
-    <footer>
-        <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
-            <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
-        </a>
-    </footer>
+        <main>
+            <!-- BARRA DE BOTÕES — ESTILO IGUAL AO MENU -->
+            <div class="o_que_vender">
+                <h2>O que seu cliente deseja?</h2>
+                <div class="grupo">
+                    <a href="https://drive.google.com/file/d/1LC2dZ9l42vW2HPmPMN5E8ZG_dCpvs021/view?usp=drive_link" target="_blank">
+                        <button>Tintas <br>Para Paredes</button>
+                    </a>
+        
+                    <a href="https://drive.google.com/file/d/1go24fRcoDdsHUYyZklCgXs_LfBrAoYZ8/view?usp=sharing" target="_blank">
+                        <button>Tintas e resinas <br> p/ pisos porosos</button>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1oBl-8DFOD0hoOFboeTwlZXruDD5tH_Yu/view?usp=sharing" target="_blank">
+                        <button>Esmaltes <br> p/madeiras e metais</button>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1fiN9iNbe45QetBvSgBV3jiOyTvfuYQmL/view?usp=sharing" target="_blank">
+                        <button>Vernizes e comp <br> p/ madeiras</button>          
+                    </a>
+                   
+                    <a href="https://www.coral.com.br/pt/paletas-de-cork" target="_blank">
+                        <button>Leque de cores <br> (Coral)</button>          
+                    </a>
+                </div>
+            </div>
+
+            <!-- DESTAQUES / IMAGENS -->
+            <section class="destaques">
+                <img src="https://images.akzonobel.com/akzonobel-flourish/coral/br/pt/coral-decora/banner-desktop-1900x765.jpg?impolicy=.auto&imwidth=1900" alt="Banner Coral Decora"> 
+                <img src="https://images.akzonobel.com/akzonobel-flourish/coral/homepage/coralmaster-desktop-600X337.png?impolicy=.auto&imwidth=600" alt="CoralMaster">
+                <img src="https://scontent.frvd4-1.fna.fbcdn.net/v/t39.30808-6/476351313_1276405983547331_7690194998540222121_n.jpg?stp=dst-jpg_tt6&cstp=mx828x724&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=o8rhlSXUcr8Q7kNvwGVRkE6&_nc_oc=AdoyCDm6jBiPh_Jw-xuVBC3kaLCexNYbd79Y27MPl-JYAP65Nz3riugP5A8akc2tUGI&_nc_zt=23&_nc_ht=scontent.frvd4-1.fna&_nc_gid=VJ8wQzMPtD7r7oBvyyDFqQ&_nc_ss=7b289&oh=00_AQOx7d29KBT-E8xt3lVebPwPf4-DdkOHNLiHpcfqsKPsEw&oe=6AD011B5" alt="Destaque">
+            </section>   
+        </main>
+
+        <!-- RODAPÉ -->
+        <footer>
+            <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
+                <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
+            </a>
+        </footer>
+    </div>
+
+    <!-- SCRIPT DE CONTROLE DA SENHA -->
+    <script>
+        const SENHA_CORRETA = "tintas2026";
+
+        window.onload = function() {
+            if (sessionStorage.getItem("acessoLiberado") === "true") {
+                liberarSite();
+            }
+        };
+
+        function validarSenha() {
+            const senhaDigitada = document.getElementById("campo-senha").value;
+            const mensagemErro = document.getElementById("mensagem-erro");
+
+            if (senhaDigitada === SENHA_CORRETA) {
+                sessionStorage.setItem("acessoLiberado", "true");
+                liberarSite();
+            } else {
+                mensagemErro.style.display = "block";
+                document.getElementById("campo-senha").value = "";
+                document.getElementById("campo-senha").focus();
+            }
+        }
+
+        function liberarSite() {
+            document.getElementById("tela-login").style.display = "none";
+            document.getElementById("conteudo-site").style.display = "block";
+        }
+
+        function verificarEnter(event) {
+            if (event.key === "Enter") {
+                validarSenha();
+            }
+        }
+    </script>
  
 </body>
 </html>
