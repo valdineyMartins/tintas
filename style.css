@@ -178,6 +178,7 @@ h1 {
 .botoes_aprender {
     width: 100%;
     max-width: 1120px;
+    margin-top:20px;
     margin: 16px auto;
     padding: 16px;
     background-color: rgb(5, 1, 49);
