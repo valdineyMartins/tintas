@@ -5,166 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tintas - Catálogos e Manuais</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* ESTILOS DA TELA DE LOGIN */
-        #tela-login {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #1a1a1a;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            font-family: Arial, sans-serif;
-        }
-
-        .caixa-login {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            width: 90%;
-            max-width: 350px;
-        }
-
-        .caixa-login h2 {
-            margin-top: 0;
-            color: #333;
-            font-size: 22px;
-        }
-
-        .caixa-login p {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .caixa-login input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-            font-size: 16px;
-            text-align: center;
-        }
-
-        .caixa-login button {
-            width: 100%;
-            padding: 12px;
-            background-color: #0056b3;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .caixa-login button:hover {
-            background-color: #004494;
-        }
-
-        #mensagem-erro {
-            color: #d9534f;
-            font-size: 14px;
-            margin-top: 10px;
-            display: none;
-        }
-
-        /* Esconde o conteúdo do site até o login ser feito */
-        #conteudo-site {
-            display: none;
-        }
-
-        .foto-avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-            margin: 15px auto;
-            border: 3px solid #ccc;
-            background-color: #f0f0f0;
-        }
-    </style>
 </head>
 <body>
 
     <!-- TELA DE LOGIN -->
-    <div id="tela-login">
+    <div id="tela-login" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
         <div class="caixa-login">
-            <h2>Acesso Restrito</h2>
-            
+            <h2 id="titulo-login">Acesso Restrito</h2>
+
             <!-- Espaço para o Avatar -->
             <img src="logo_tintas.png" alt="Foto de Avatar" class="foto-avatar">
-            
+
             <p>Digite a senha para acessar os catálogos e manuais.</p>
-            <input type="password" id="campo-senha" placeholder="Digite a senha" onkeypress="verificarEnter(event)">
-            <button onclick="validarSenha()">Entrar</button><br><br>
-            
-            <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
-                Solicitar acesso <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
-            </a>
-            <p id="mensagem-erro">Senha incorreta. Tente novamente.</p>
+            <input
+                type="password"
+                id="campo-senha"
+                placeholder="Digite a senha"
+                aria-label="Digite a senha"
+                autocomplete="current-password"
+                enterkeyhint="go"
+                onkeypress="verificarEnter(event)"
+            >
+            <button type="button" onclick="validarSenha()">Entrar</button>
+
+            <p id="mensagem-erro" role="alert">Senha incorreta. Tente novamente.</p>
+
+            <div style="margin-top: 18px;">
+                <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
+                    Solicitar acesso <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
+                </a>
+            </div>
         </div>
-    </div> <!-- <-- TAG DE FECHAMENTO ADICIONADA AQUI -->
+    </div>
 
     <!-- CONTEÚDO ORIGINAL DO SITE -->
     <div id="conteudo-site">
         <!-- MENU DE NAVEGAÇÃO -->
-        <nav>
+        <nav aria-label="Menu principal">
             <ul>
                 <li><a href="index.html">Início</a></li>
-                <li><a href="catalogos.html">Catálogos</a></li>    
-                <li><a href="https://valdineymartins.github.io/pintores/" target="_blank">Pintores</a></li> 
-                <li><a href="aprender.html">Aprender</a></li> 
-                <li><a href="campanhas.html">Campanhas</a></li>        
+                <li><a href="catalogos.html">Catálogos</a></li>
+                <li><a href="https://valdineymartins.github.io/pintores/" target="_blank" rel="noopener noreferrer">Pintores</a></li>
+                <li><a href="aprender.html">Aprender</a></li>
+                <li><a href="campanhas.html">Campanhas</a></li>
             </ul>
         </nav>
 
         <main>
             <!-- BARRA DE BOTÕES — ESTILO IGUAL AO MENU -->
-            <div class="o_que_vender">
-                <h2>O que seu cliente deseja?</h2>
+            <section class="o_que_vender" aria-labelledby="titulo-deseja">
+                <h2 id="titulo-deseja">O que seu cliente deseja?</h2>
                 <div class="grupo">
-                    <a href="https://drive.google.com/file/d/1LC2dZ9l42vW2HPmPMN5E8ZG_dCpvs021/view?usp=drive_link" target="_blank">
-                        <button>Tintas <br>Para Paredes</button>
+                    <a href="https://drive.google.com/file/d/1LC2dZ9l42vW2HPmPMN5E8ZG_dCpvs021/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                        <button type="button">Tintas <br>Para Paredes</button>
                     </a>
-        
-                    <a href="https://drive.google.com/file/d/1go24fRcoDdsHUYyZklCgXs_LfBrAoYZ8/view?usp=sharing" target="_blank">
-                        <button>Tintas e resinas <br> p/ pisos porosos</button>
+
+                    <a href="https://drive.google.com/file/d/1go24fRcoDdsHUYyZklCgXs_LfBrAoYZ8/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <button type="button">Tintas e resinas <br> p/ pisos porosos</button>
                     </a>
-                    <a href="https://drive.google.com/file/d/1oBl-8DFOD0hoOFboeTwlZXruDD5tH_Yu/view?usp=sharing" target="_blank">
-                        <button>Esmaltes <br> p/madeiras e metais</button>
+
+                    <a href="https://drive.google.com/file/d/1oBl-8DFOD0hoOFboeTwlZXruDD5tH_Yu/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <button type="button">Esmaltes <br> p/madeiras e metais</button>
                     </a>
-                    <a href="https://drive.google.com/file/d/1fiN9iNbe45QetBvSgBV3jiOyTvfuYQmL/view?usp=sharing" target="_blank">
-                        <button>Vernizes e comp <br> p/ madeiras</button>          
+
+                    <a href="https://drive.google.com/file/d/1fiN9iNbe45QetBvSgBV3jiOyTvfuYQmL/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <button type="button">Vernizes e comp <br> p/ madeiras</button>
                     </a>
-                
                 </div>
-            </div>
+            </section>
 
             <!-- DESTAQUES / IMAGENS -->
-            <section class="destaques">
+            <section class="destaques" aria-label="Destaques">
                 <img src="vendedores_destaque.jpg" alt="destaques">
                 <!--<img src="campanha_coral_churasco.jpg" alt="CoralMaster">-->
-                <img src="confraternizacao.jpeg" alt="Banner confraternizacao"> 
-                
-                
-                
-            </section>   
+                <img src="confraternizacao.jpeg" alt="Banner confraternizacao">
+            </section>
         </main>
 
         <!-- RODAPÉ -->
         <footer>
-            <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
+            <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
                 <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
             </a>
         </footer>
@@ -174,14 +94,15 @@
     <script>
         const SENHA_CORRETA = "tintas2026";
 
-        window.onload = function() {
+        window.onload = function () {
             if (sessionStorage.getItem("acessoLiberado") === "true") {
                 liberarSite();
             }
         };
 
         function validarSenha() {
-            const senhaDigitada = document.getElementById("campo-senha").value;
+            const campoSenha = document.getElementById("campo-senha");
+            const senhaDigitada = campoSenha.value;
             const mensagemErro = document.getElementById("mensagem-erro");
 
             if (senhaDigitada === SENHA_CORRETA) {
@@ -189,8 +110,8 @@
                 liberarSite();
             } else {
                 mensagemErro.style.display = "block";
-                document.getElementById("campo-senha").value = "";
-                document.getElementById("campo-senha").focus();
+                campoSenha.value = "";
+                campoSenha.focus();
             }
         }
 
@@ -205,6 +126,5 @@
             }
         }
     </script>
- 
 </body>
 </html>

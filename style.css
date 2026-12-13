@@ -5,14 +5,21 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: white;
-    color: #333;
-    line-height: 1.5;
+html {
+    scroll-behavior: smooth;
 }
 
-img, video, iframe {
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.45;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
     max-width: 100%;
     height: auto;
     display: block;
@@ -32,6 +39,87 @@ button {
     border-radius: 6px;
 }
 
+/* ===== TELA DE LOGIN ===== */
+#tela-login {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 9999;
+}
+
+.caixa-login {
+    background: #ffffff;
+    padding: 24px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+}
+
+.caixa-login h2 {
+    margin-top: 0;
+    color: #333333;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.caixa-login p {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+.foto-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 12px auto;
+    border: 3px solid #cccccc;
+    background-color: #f0f0f0;
+}
+
+.caixa-login input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.caixa-login button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0056b3;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.25s ease;
+}
+
+.caixa-login button:hover {
+    background-color: #004494;
+}
+
+#mensagem-erro {
+    color: #d9534f;
+    font-size: 0.88rem;
+    margin-top: 10px;
+    display: none;
+}
+
+#conteudo-site {
+    display: none;
+}
+
 /* ===== MENU DE NAVEGAÇÃO ===== */
 nav {
     position: fixed;
@@ -40,366 +128,171 @@ nav {
     width: 100%;
     background-color: rgb(5, 1, 49);
     z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
 nav ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    padding: 8px 0;
-    gap: 4px;
-}
-
-nav ul li {
-    margin: 0;
+    align-items: center;
+    padding: 8px 10px;
+    gap: 6px;
 }
 
 nav ul li a {
     display: block;
-    padding: 10px 14px;
-    color: white;
+    padding: 9px 14px;
+    color: #ffffff;
     font-weight: bold;
-    font-size: 100%;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
     border-radius: 6px;
     border: 2px solid transparent;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 nav ul li a:hover {
     background-color: orange;
-    color: black;
-    transform: scale(1.05);
+    color: #000000;
     border-color: orange;
+    transform: translateY(-1px);
 }
 
-/* ===== BARRA DE BOTÕES — ESTILO IGUAL AO MENU ===== */
+/* ===== ÁREA PRINCIPAL ===== */
+main {
+    margin-top: 68px;
+    padding: 16px;
+    text-align: center;
+}
+
+h1 {
+    margin: 16px auto;
+    max-width: 900px;
+    color: darkblue;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+}
+
+/* ===== BARRAS DE BOTÕES ===== */
 .barra-botoes,
 .o_que_vender,
-.botoes_aprender,
-.botoes_catalogos {
+.botoes_aprender {
     width: 100%;
-    margin: 30px 0;
-    padding: 15px;
+    max-width: 1120px;
+    margin: 16px auto;
+    padding: 16px;
     background-color: rgb(5, 1, 49);
     border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .barra-botoes h2,
-.o_que_vender h2 {
-    color: white;
-    margin-bottom: 15px;
-    font-size: 1.3rem;
+.o_que_vender h2,
+.botoes_aprender h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
 }
 
 .barra-botoes .grupo,
-.o_que_vender .grupo,
-.botoes_aprender .grupo,
-.botoes_catalogos .grupo {
+.botoes_aprender .grupo {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: stretch;
     gap: 10px;
 }
 
+.barra-botoes a,
+.botoes_aprender a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
 .barra-botoes button,
-.o_que_vender button,
 .botoes_aprender button {
     background-color: transparent;
-    color: white;
-    padding: 10px 14px;
-    font-size: 95%;
+    color: #ffffff;
+    padding: 10px 16px;
+    min-height: 48px;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
     font-weight: bold;
-    border-radius: 6px;
-    transition: all 0.3s ease;
-    border: 2px solid white; /* ✅ BORDA BRANCA NOS BOTÕES */
-    white-space: nowrap;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    transition: all 0.25s ease;
+    line-height: 1.25;
 }
 
 .barra-botoes button:hover,
 .o_que_vender button:hover,
 .botoes_aprender button:hover {
     background-color: orange;
-    color: black;
-    transform: scale(1.05);
-    border-color: orange; /* ✅ BORDA FICA LARANJA NO HOVER */
+    color: #000000;
+    border-color: orange;
+    transform: translateY(-2px);
 }
 
-.botoes_catalogos img,
-.botoes img {
-    padding: 8px;
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.1);
-    border: 2px solid white; /* ✅ BORDA BRANCA NAS IMAGENS */
-    transition: all 0.3s ease;
+/* ===== BOTÕES "O QUE SEU CLIENTE DESEJA?" SEMPRE LADO A LADO ===== */
+.o_que_vender .grupo {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    align-items: stretch;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
 }
 
-.botoes_catalogos img:hover,
-.botoes img:hover {
-    background-color: orange;
-    transform: scale(1.1);
-    border-color: orange; /* ✅ BORDA LARANJA NO HOVER */
-}
-
-/* ===== ESPAÇO ABAIXO DO MENU ===== */
-main {
-    margin-top: 75px;
-    padding: 15px;
-    text-align: center;
-}
-
-/* ===== SEÇÃO APRENDER ===== */
-.aprender {
-    width: 92%;
-    max-width: 1100px;
-    height: auto;
-    margin: 40px auto 30px;
-    padding: 30px 15px;
-    background-color: rgb(5, 1, 49);
-    border: solid 2px black;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-}
-
-.aprender a {
-    display: inline-block;
-    color: white;
-    font-size: clamp(1.6rem, 5vw, 2.8rem);
-    padding: 10px 15px;
-    border-radius: 20px;
-    border: 2px solid white; /* ✅ BORDA BRANCA */
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.aprender:hover {
-    background-color: white;
-}
-
-.aprender:hover a {
-    color: rgb(5, 1, 49);
-    border-color: rgb(5, 1, 49); /* ✅ BORDA FICA AZUL-ESCURA */
-}
-
-/* ===== PÁGINA INICIAL ===== */
-.paginaInicial {
-    margin-top: 10px;
-    width: 100%;
-    text-align: center;
-}
-
-.paginaInicial video {
-    margin-top: 30px;
-    width: 35%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* ===== IMAGENS ===== */
-img {
-    width: 50%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-#img1 {
-    margin-top: 30px;
-    width: 50%;
-}
-
-#img_grafftex {
-    width: 50%;
-}
-
-#baner {
-    width: 50%;
-}
-
-#icone {
-    width: 28px;
-    display: inline-block;
-    vertical-align: middle;
-}
-
-/* ===== DESTAQUES ===== */
-.destaques {
-    width: 100%;
-    background-color: #141414;
-    padding: 15px;
-    border-radius: 12px;
-    margin-top: 30px;
-}
-
-.destaques img {
-    margin-top: 10px;
-    width: 100%;
-    background-color: #141414;
-}
-
-/* ===== TÍTULOS ===== */
-h1 {
-    margin-top: 40px;
-    margin-bottom: 20px;
-    color: darkblue;
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-}
-
-/* ===== PDF ===== */
-#pdf {
-    width: 100%;
-    height: 85vh;
-    border: none;
-    margin-top: 20px;
-    border-radius: 8px;
-}
-
-/* ===== CAIXA PINTORES ===== */
-.pintores {
-    width: 20%;
-    min-width: 160px;
-    height: 200px;
-    background-color: #141414;
-    margin: 30px auto;
-    border-radius: 20px;
-    border: 2px solid white; /* ✅ BORDA BRANCA */
-}
-
-/* ===== RODAPÉ ===== */
-footer {
-   
-    color: black;
-    text-align: center;
-    width: 100%;
-    padding: 12px;
-    margin-top: 40px;
-}
-
-footer a {
-    color: black;
-    display: inline-flex;
+.o_que_vender a {
+    flex: 1 1 0;
+    min-width: 135px;
+    display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    color: #ffffff;
 }
 
-/* ===================================================== */
-/*        📱 TELAS PEQUENAS — CELULARES                  */
-/* ===================================================== */
-
-@media (max-width: 768px) {
-    main {
-        margin-top: 65px;
-        padding: 10px;
-    }
-
-    nav ul {
-        padding: 6px 0;
-    }
-
-    nav ul li a {
-        padding: 8px 10px;
-        font-size: 92%;
-    }
-
-    h1 {
-        margin-top: 40px;
-        font-size: 1.4rem;
-    }
-    .aprender a {
-        font-size: clamp(1.2rem, 5vw, 1.8rem);
-    }
-
-    .paginaInicial video {
-        width: 85%;
-    }
-
-    img,
-    #img1,
-    #img_grafftex,
-    #baner {
-        width: 90%;
-    }
-
-    .pintores {
-        width: 85%;
-    }
-
-    .barra-botoes,
-    .o_que_vender,
-    .botoes_aprender,
-    .botoes_catalogos {
-        padding: 12px;
-        margin: 20px 0;
-    }
-
-    .barra-botoes button,
-    .o_que_vender button,
-    .botoes_aprender button {
-        padding: 10px 12px;
-        font-size: 92%;
-    }
-
-    .botoes_catalogos img,
-    .botoes img {
-        width: 50px;
-        height: 50px;
-    }
-
-    #pdf {
-        height: 75vh;
-    }
+.o_que_vender button {
+    width: 100%;
+    min-height: 48px;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 10px 10px;
+    font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+    font-weight: bold;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    transition: all 0.25s ease;
+    line-height: 1.25;
+    white-space: normal;
 }
 
-@media (max-width: 480px) {
-    nav ul li a {
-        padding: 7px 8px;
-        font-size: 88%;
-    }
-
-    h1 {
-        font-size: 1.25rem;
-    }
-
-    .barra-botoes .grupo,
-    .o_que_vender .grupo,
-    .botoes_aprender .grupo,
-    .botoes_catalogos .grupo {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .barra-botoes button,
-    .o_que_vender button,
-    .botoes_aprender button {
-        width: 100%;
-    }
-}
-/*css botões catalogos*/
+/* ===== GRADE DE CATÁLOGOS ===== */
 .botoes_catalogos {
     width: 100%;
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 30px 15px;
+    max-width: 1160px;
+    margin: 16px auto;
+    padding: 16px;
     background-color: rgb(5, 1, 49);
     border-radius: 16px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
 .botoes_catalogos h2 {
-    color: white;
+    color: #ffffff;
     text-align: center;
-    margin-bottom: 25px;
-    font-size: 1.5rem;
+    margin-bottom: 12px;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
 }
 
 .botoes_catalogos .grupo {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    justify-items: center;
 }
 
 .botoes_catalogos a {
@@ -407,185 +300,280 @@ footer a {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 140px;
-    height: 160px;
-    background: rgba(255,255,255,0.08);
-    border: 3px solid white;
-    border-radius: 16px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    padding: 15px;
+    width: 100%;
+    max-width: 170px;
+    min-height: 145px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    padding: 12px 10px;
+    transition: all 0.25s ease;
 }
 
 .botoes_catalogos a:hover {
     background-color: orange;
     border-color: orange;
-    transform: translateY(-8px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(255,165,0,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 165, 0, 0.3);
 }
 
-.botoes_catalogos img {
-    width: 70px;
-    height: 70px;
+.botoes_catalogos img,
+.botoes img {
+    width: 64px;
+    height: 64px;
     object-fit: contain;
-    margin-bottom: 10px;
-    border-radius: 0;
-    border: none;
+    margin: 0 auto 8px;
 }
 
 .botoes_catalogos a span {
-    color: white;
+    color: #ffffff;
     font-weight: bold;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     text-align: center;
 }
 
 .botoes_catalogos a:hover span {
-    color: black;
+    color: #000000;
 }
 
-/* ===== RESPONSIVIDADE — CELULAR ===== */
+/* ===== SEÇÃO APRENDER ===== */
+.aprender {
+    width: 100%;
+    max-width: 1120px;
+    margin: 16px auto;
+    padding: 16px;
+    background-color: rgb(5, 1, 49);
+    border: 2px solid #000000;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.aprender a {
+    display: inline-block;
+    color: #ffffff;
+    font-size: clamp(1.25rem, 4vw, 2.4rem);
+    padding: 10px 20px;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+.aprender:hover {
+    background-color: #ffffff;
+}
+
+.aprender:hover a {
+    color: rgb(5, 1, 49);
+    border-color: rgb(5, 1, 49);
+}
+
+/* ===== MÍDIA, IMAGENS E DESTAQUES ===== */
+.paginaInicial {
+    width: 100%;
+    max-width: 1120px;
+    margin: 16px auto;
+    text-align: center;
+}
+
+.paginaInicial video {
+    margin: 16px auto 0;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 10px;
+}
+
+#img1,
+#img_grafftex,
+#baner {
+    width: 100%;
+    max-width: 720px;
+    margin: 16px auto;
+    border-radius: 8px;
+}
+
+.destaques {
+    width: 100%;
+    max-width: 1120px;
+    margin: 16px auto 0;
+    background-color: #141414;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.destaques img {
+    width: 100%;
+    max-width: 960px;
+    margin: 16px auto 0;
+    border-radius: 8px;
+}
+
+.destaques img:first-child {
+    margin-top: 0;
+}
+
+#icone {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+#pdf {
+    width: 100%;
+    max-width: 1120px;
+    height: 80vh;
+    min-height: 420px;
+    border: none;
+    margin: 16px auto 0;
+    border-radius: 8px;
+}
+
+.pintores {
+    width: 100%;
+    max-width: 260px;
+    min-height: 180px;
+    background-color: #141414;
+    margin: 16px auto;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+    color: #000000;
+    text-align: center;
+    width: 100%;
+    padding: 16px 12px;
+    margin-top: 16px;
+}
+
+footer a {
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+/* ===== TABLETS E CELULARES ===== */
 @media (max-width: 768px) {
-    .botoes_catalogos {
-        margin: 20px auto;
-        padding: 20px 10px;
+    main {
+        margin-top: 64px;
+        padding: 12px;
+    }
+
+    nav ul li a {
+        padding: 8px 10px;
+    }
+
+    .barra-botoes,
+    .o_que_vender,
+    .botoes_aprender,
+    .botoes_catalogos,
+    .aprender,
+    .paginaInicial,
+    .destaques,
+    .pintores {
+        margin: 12px auto;
+        padding: 12px;
+    }
+
+    .destaques img {
+        margin-top: 12px;
+    }
+
+    .o_que_vender .grupo {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .o_que_vender a {
+        min-width: 120px;
+    }
+
+    .o_que_vender button {
+        padding: 9px 8px;
+        font-size: 0.78rem;
+    }
+
+    #pdf {
+        height: 72vh;
+    }
+
+    footer {
+        margin-top: 12px;
+        padding: 12px;
+    }
+}
+
+/* ===== SMARTPHONES PEQUENOS ===== */
+@media (max-width: 480px) {
+    main {
+        margin-top: 88px;
+        padding: 12px;
+    }
+
+    nav ul {
+        gap: 4px;
+        padding: 6px;
+    }
+
+    nav ul li a {
+        padding: 7px 9px;
+        font-size: 0.85rem;
+    }
+
+    .barra-botoes .grupo,
+    .botoes_aprender .grupo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .barra-botoes a,
+    .botoes_aprender a,
+    .barra-botoes button,
+    .botoes_aprender button {
+        width: 100%;
+    }
+
+    .o_que_vender .grupo {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .o_que_vender a {
+        width: auto;
+        min-width: 112px;
+    }
+
+    .o_que_vender button {
+        width: 100%;
+        padding: 8px 6px;
+        font-size: 0.72rem;
     }
 
     .botoes_catalogos .grupo {
-        gap: 15px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
     }
 
     .botoes_catalogos a {
-        width: 130px;
-        height: 145px;
+        max-width: 100%;
+        min-height: 125px;
+        padding: 10px 8px;
     }
 
     .botoes_catalogos img {
-        width: 60px;
-        height: 60px;
-    }
-}
-
-@media (max-width: 480px) {
-    .botoes_catalogos a {
-        width: 45%;
-        height: 130px;
-    }
-
-    .botoes_catalogos img {
-        width: 50px;
-        height: 50px;
+        width: 52px;
+        height: 52px;
     }
 
     .botoes_catalogos a span {
         font-size: 0.85rem;
     }
-}
-
-
-
-/* ===== ESPAÇO ABAIXO DO MENU FIXO — CORRIGIDO ===== */
-main,
-.botoes_aprender,
-.o_que_vender,
-.aprender {
-    margin-top: 100px; /* ✅ Espaço suficiente para não ficar atrás do menu */
-    padding: 15px;
-}
-
-/* ===== SEÇÃO BOTÕES APRENDER ===== */
-.botoes_aprender {
-    width: 100%;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 30px 15px;
-    text-align: center;
-    background-color: rgb(5, 1, 49);
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-}
-
-.botoes_aprender .grupo {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-.botoes_aprender button {
-    background-color: transparent;
-    color: white;
-    padding: 14px 28px;
-    font-size: 105%;
-    font-weight: bold;
-    border-radius: 8px;
-    border: 2px solid white;
-    transition: all 0.3s ease;
-    min-width: 160px;
-}
-
-.botoes_aprender button:hover {
-    background-color: orange;
-    color: black;
-    border-color: orange;
-    transform: scale(1.05);
-}
-
-/* ===== CORREÇÃO PARA CELULAR ===== */
-@media (max-width: 768px) {
-    main,
-    .botoes_aprender,
-    .o_que_vender,
-    .aprender {
-        margin-top: 85px; /* Ajuste menor em telas pequenas */
-        padding: 10px;
-    }
-
-    .botoes_aprender button {
-        width: 90%;
-        padding: 14px;
-    }
-}
-/* ===== ESPAÇO ABAIXO DO MENU — AJUSTADO PELA METADE ===== */
-main,
-.botoes_aprender,
-.o_que_vender,
-.aprender {
-    margin-top: 50px; /* ✅ Era 100px → agora 50px (metade) */
-    padding: 15px;
-}
-
-/* ===== CELULAR ===== */
-@media (max-width: 768px) {
-    main,
-    .botoes_aprender,
-    .o_que_vender,
-    .aprender {
-        margin-top: 40px; /* ✅ Também reduzido em celular */
-        padding: 10px;
-    }
-}
-/* ===== COR DOS BOTÕES — TEXTO BRANCO (não azul) ===== */
-.botoes_aprender a,
-.botoes_aprender a:link,
-.botoes_aprender a:visited {
-    color: white !important;
-    text-decoration: none;
-}
-
-.botoes_aprender a:hover {
-    color: black !important;
-}
-
-/* Também garante branco nos links dentro dos botões na barra escura */
-.barra-botoes a,
-.o_que_vender a {
-    color: white !important;
-    text-decoration: none;
-}
-
-.barra-botoes a:hover,
-.o_que_vender a:hover {
-    color: black !important;
 }
