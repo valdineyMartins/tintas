@@ -393,3 +393,30 @@ footer #icone {
     }
 
 }
+.aprender{
+    margin-top: 70px;
+    width: 100%;
+    height:1000px;
+    text-align: center;
+}
+.aprender button{
+flex: 1 1 200px;        /* Faz ambos ocuparem a mesma largura e adaptarem-se */
+  background-color: #0b2240;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+ 
+}
+@media (max-width: 480px) {
+     .aprender button{
+        width: 90%;
+    }
+
+}
+
+
+  
