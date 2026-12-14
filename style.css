@@ -381,3 +381,9 @@ footer #icone {
         font-size: 0.9rem;
     }
 }
+/* O iframe ocupa 100% da largura e altura disponíveis no <main> */
+.visualizador-pdf {
+    width: 100%;
+    height: 1000px;
+    
+}
