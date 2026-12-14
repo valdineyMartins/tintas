@@ -411,9 +411,4 @@ footer #icone {
             border-radius: 8px;
         }
 
-        /* Em telas de celular, esconde o iframe e prioriza abrir/baixar o PDF */
-        @media (max-width: 768px) {
-            .visualizador-pdf {
-                display: none;
-            }
-        }
+     
