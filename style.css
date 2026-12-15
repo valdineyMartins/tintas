@@ -391,6 +391,7 @@ footer #icone {
      #catalogos{
         margin-top: 120px;
     }
+  
 
 }
 .aprender{
@@ -415,7 +416,7 @@ flex: 1 1 200px;        /* Faz ambos ocuparem a mesma largura e adaptarem-se */
      .aprender button{
         width: 90%;
     }
-
+   
 }
 
 
