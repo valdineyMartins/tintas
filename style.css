@@ -439,55 +439,50 @@ flex: 1 1 200px;        /* Faz ambos ocuparem a mesma largura e adaptarem-se */
         }
 
         /* Cartão de cada vídeo (22% cada) */
-        .video-item {
-            width: 22%;
-            box-sizing: border-box;
-            text-align: center;
-            margin-bottom: 20px;
-            background: #f9f9f9;
-            border-radius: 8px;
-            overflow: hidden; /* Impede que qualquer conteúdo saia da caixa */
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-            display: flex;
-            flex-direction: column;
-        }
+      .video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+}
 
-        /* Área que prende o vídeo totalmente dentro da proporção */
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 21 / 16; /* Proporção widescreen padrão */
-            background: #000; /* Fundo preto evita sobras brancas nas laterais */
-            overflow: hidden;
-        }
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
 
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
+/* Botão de maximizar */
+.btn-maximizar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
 
-        .video-item h3 {
-            font-size: 15px;
-            margin: 0;
-            padding: 10px 8px;
-            line-height: 1.3;
-        }
+.btn-maximizar:hover {
+    background: rgba(0, 0, 0, 0.92);
+    transform: scale(1.04);
+}
 
-        /* Ajuste para tablets (2 vídeos por linha) */
-        @media (max-width: 900px) {
-            .video-item {
-                width: 48%;
-            }
-        }
-
-        /* Ajuste para celulares (1 vídeo por linha) */
-        @media (max-width: 600px) {
-            .video-item {
-                width: 100%;
-            }
-        }
+/* Quando o wrapper entra em tela cheia */
+.video-wrapper:fullscreen,
+.video-wrapper:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+}
