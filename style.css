@@ -418,6 +418,58 @@ flex: 1 1 200px;        /* Faz ambos ocuparem a mesma largura e adaptarem-se */
     }
    
 }
+   /*CONFIGURAÇÃO DE VIDEOS*/
+       .aprender {
+            margin-bottom: 10px !important;
+            padding-bottom: 0 !important;
+            height: auto !important;
+            min-height: unset !important;
+        }
 
+        /* Container que segura os 4 vídeos */
+        .secao-videos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2%;
+            padding: 10px 20px 20px 20px;
+            margin-top: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
 
-  
+        /* Cada espaço de vídeo (22% cada) */
+        .video-item {
+            width: 25%;
+            box-sizing: border-box;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .video-item iframe,
+        .video-item video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-item h3 {
+            font-size: 16px;
+            margin: 8px 0 0;
+        }
+
+        /* Ajuste para tablets (2 vídeos por linha) */
+        @media (max-width: 900px) {
+            .video-item {
+                width: 48%;
+            }
+        }
+
+        /* Ajuste para celulares (1 vídeo por linha) */
+        @media (max-width: 600px) {
+            .video-item {
+                width: 100%;
+            }
+        }
