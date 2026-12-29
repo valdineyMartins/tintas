@@ -11,13 +11,15 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f8fafc;
+    background-color: #ffffff;
     color: #333333;
-    line-height: 1.5;
+    line-height: 1.45;
     overflow-x: hidden;
 }
 
-img {
+img,
+video,
+iframe {
     max-width: 100%;
     height: auto;
     display: block;
@@ -37,10 +39,85 @@ button {
     border-radius: 6px;
 }
 
+/* ===== TELA DE LOGIN ===== */
+#tela-login {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 9999;
+}
+
+.caixa-login {
+    background: #ffffff;
+    padding: 24px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+}
+
+.caixa-login h2 {
+    margin-top: 0;
+    color: #333333;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.caixa-login p {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+.foto-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 12px auto;
+    border: 3px solid #cccccc;
+    background-color: #f0f0f0;
+}
+
+.caixa-login input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.caixa-login button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0056b3;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.25s ease;
+}
+
+.caixa-login button:hover {
+    background-color: #004494;
+}
+
+#mensagem-erro {
+    color: #d9534f;
+    font-size: 0.88rem;
+    margin-top: 10px;
+    display: none;
+}
+
 #conteudo-site {
-    display: block;
-    padding-top: 66px;
-    padding-bottom: 32px;
+    display: none;
 }
 
 /* ===== MENU DE NAVEGAÇÃO ===== */
@@ -81,154 +158,312 @@ nav ul li a:hover {
     transform: translateY(-1px);
 }
 
-h3 {
+/* ===== ÁREA PRINCIPAL ===== */
+main {
+    margin-top: 56px;
+    padding: 8px 16px 16px;
     text-align: center;
-    margin: 14px 12px 10px;
-    color: #0a1f44;
-    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
 }
 
-/* ===== DIV DICAS ===== */
-.dicas {
-    width: 100%;
-    background-color: #0a1f44;
+h1 {
+    margin: 16px auto;
+    max-width: 900px;
+    color: darkblue;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+}
+.o_que_vender .grupo {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    justify-content: center;
-    align-items: center;
+    justify-content: safe center;
+    align-items: stretch;
     gap: 10px;
-    padding: 12px;
     overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.o_que_vender a {
+    flex: 1 1 0;
+    min-width: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.o_que_vender button {
+    width: 100%;
+    min-height: 48px;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 10px 10px;
+    font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+    font-weight: bold;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    transition: all 0.25s ease;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+/* ===== GRADE DE CATÁLOGOS ===== */
+.botoes_catalogos {
+    width: 100%;
+    max-width: 1160px;
+    margin: 16px auto;
+    padding: 16px;
+    background-color: rgb(5, 1, 49);
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.botoes_catalogos h2 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.botoes_catalogos .grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    justify-items: center;
+}
+
+.botoes_catalogos a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 170px;
+    min-height: 145px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    padding: 12px 10px;
+    transition: all 0.25s ease;
+}
+
+.botoes_catalogos a:hover {
+    background-color: orange;
+    border-color: orange;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 165, 0, 0.3);
+}
+
+.botoes_catalogos img,
+.botoes img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+
+.botoes_catalogos a span {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.92rem;
     text-align: center;
 }
 
-.dicas button {
-    flex: 0 0 auto;
-    min-width: max-content;
-    background-color: transparent;
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+.botoes_catalogos a:hover span {
+    color: #000000;
 }
 
-.dicas button:hover {
-    background-color: #ffffff;
-    color: #0a1f44;
-    transform: translateY(-1px);
-}
-
-/* ===== NOVA DIV ABAIXO DE DICAS ===== */
-.painel-dicas {
-    max-width: 1200px;
-    margin: 16px auto 0;
-    padding: 16px 20px;
-    background-color: #ffffff;
-    border-left: 5px solid #ff8c00;
-    border-radius: 8px;
-    box-shadow: 0 3px 10px rgba(10, 31, 68, 0.08);
-}
-
-.painel-dicas-topo {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.badge-dica {
-    background-color: #0a1f44;
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.3px;
-}
-
-.painel-dicas h4 {
-    color: #0a1f44;
-    font-size: 1.05rem;
-    margin: 0;
-}
-
-.painel-dicas p {
-    color: #444444;
-    font-size: 0.95rem;
-    margin: 0;
-}
-
-/* ===== GALERIA DE IMAGENS (CENTRALIZADA) ===== */
-.galeria-imagens {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;
-    gap: 14px;
-    max-width: 1200px;
-    margin: 18px auto 0;
-    padding: 0 12px;
-}
-
-.card-imagem {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1 1 280px;
-    max-width: 360px;
-    background-color: #f5f5f5;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.card-imagem img {
+/* ===== SEÇÃO APRENDER ===== */
+.aprender {
     width: 100%;
-    height: 190px;
-    object-fit: cover;
-    object-position: center;
-    margin: 0 auto;
+    max-width: 1120px;
+    margin: 16px auto;
+    padding: 16px;
+    background-color: rgb(5, 1, 49);
+    border: 2px solid #000000;
+    border-radius: 12px;
+    transition: all 0.25s ease;
 }
 
+.aprender a {
+    display: inline-block;
+    color: #ffffff;
+    font-size: clamp(1.25rem, 4vw, 2.4rem);
+    padding: 10px 20px;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+.aprender:hover {
+    background-color: #ffffff;
+}
+
+.aprender:hover a {
+    color: rgb(5, 1, 49);
+    border-color: rgb(5, 1, 49);
+}
+
+/* ===== MÍDIA, IMAGENS E DESTAQUES ===== */
+.paginaInicial {
+    width: 100%;
+    max-width: 1120px;
+    margin: 16px auto;
+    text-align: center;
+}
+
+.paginaInicial video {
+    margin: 16px auto 0;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 10px;
+}
+
+#img1,
+#img_grafftex,
+#baner {
+    width: 100%;
+    max-width: 720px;
+    margin: 16px auto;
+    border-radius: 8px;
+}
+
+.destaques {
+    width: 100%;
+    max-width: 1120px;
+    margin: 16px auto 0;
+    background-color: #141414;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.destaques img {
+    width: 100%;
+    max-width: 960px;
+    margin: 16px auto 0;
+    border-radius: 8px;
+}
+
+.destaques img:first-child {
+    margin-top: 0;
+}
+
+#icone {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+#pdf {
+    width: 100%;
+    max-width: 1120px;
+    height: 80vh;
+    min-height: 420px;
+    border: none;
+    margin: 16px auto 0;
+    border-radius: 8px;
+}
+
+.pintores {
+    width: 100%;
+    max-width: 260px;
+    min-height: 180px;
+    background-color: #141414;
+    margin: 16px auto;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+    color: #000000;
+    text-align: center;
+    width: 100%;
+    padding: 16px 12px;
+    margin-top: 16px;
+}
+
+footer a {
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+/* ===== TABLETS E CELULARES ===== */
 @media (max-width: 768px) {
-    #conteudo-site {
-        padding-top: 60px;
+    main {
+        margin-top: 52px;
+        padding: 8px 12px 12px;
+    }
+
+    main > .o_que_vender:first-child,
+    main > .barra-botoes:first-child,
+    main > .botoes_aprender:first-child {
+        margin-top: 4px;
     }
 
     nav ul li a {
         padding: 8px 10px;
     }
 
-    .painel-dicas {
-        margin: 14px 12px 0;
-        padding: 14px 16px;
+    .barra-botoes,
+    .o_que_vender,
+    .botoes_aprender,
+    .botoes_catalogos,
+    .aprender,
+    .paginaInicial,
+    .destaques,
+    .pintores {
+        margin: 12px auto;
+        padding: 12px;
     }
 
-    .galeria-imagens {
-        gap: 12px;
+    .destaques img {
+        margin-top: 12px;
     }
 
-    .card-imagem {
-        flex: 1 1 100%;
-        max-width: 100%;
+    .o_que_vender .grupo {
+        justify-content: flex-start;
+        gap: 8px;
     }
 
-    .card-imagem img {
-        height: 210px;
+    .o_que_vender a {
+        min-width: 120px;
+    }
+
+    .o_que_vender button {
+        padding: 9px 8px;
+        font-size: 0.78rem;
+    }
+
+    #pdf {
+        height: 72vh;
+    }
+
+    footer {
+        margin-top: 12px;
+        padding: 12px;
     }
 }
 
 /* ===== SMARTPHONES PEQUENOS ===== */
 @media (max-width: 480px) {
-    #conteudo-site {
-        padding-top: 54px;
+    main {
+        margin-top: 76px;
+        padding: 8px 12px 12px;
+    }
+
+    main > .o_que_vender:first-child,
+    main > .barra-botoes:first-child,
+    main > .botoes_aprender:first-child {
+        margin-top: 4px;
     }
 
     nav ul {
@@ -237,252 +472,57 @@ h3 {
     }
 
     nav ul li a {
-        padding: 7px 4px;
+        padding: 7px 9px;
         font-size: 0.85rem;
     }
-}
 
-/* ===== ÁREA PRINCIPAL E CAMPANHAS ===== */
-main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 84px 16px 40px;
-}
-
-main h1 {
-    text-align: center;
-    color: #0a1f44;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    margin-bottom: 24px;
-}
-
-.botoes_grandes {
-    width: 100%;
-}
-
-.botoes_grandes .grupo {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-}
-
-.botoes_grandes .grupo a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 150px;
-    padding: 22px 18px;
-    background-color: #ffffff;
-    color: #0a1f44;
-    border: 2px solid #0a1f44;
-    border-radius: 12px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1rem;
-    box-shadow: 0 4px 12px rgba(10, 31, 68, 0.08);
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.botoes_grandes .grupo a:hover {
-    background-color: #0a1f44;
-    color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(10, 31, 68, 0.16);
-}
-
-.botoes_grandes .grupo a img {
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-.botoes_grandes .grupo a span {
-    line-height: 1.3;
-}
-
-/* ===== RODAPÉ ===== */
-footer {
-    text-align: center;
-    padding: 20px 16px 32px;
-}
-
-footer a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #0a1f44;
-    font-weight: bold;
-}
-
-@media (max-width: 480px) {
-    main {
-        padding-top: 76px;
+    .barra-botoes .grupo,
+    .botoes_aprender .grupo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
     }
 
-    .botoes_grandes .grupo {
-        grid-template-columns: 1fr;
-    }
-
-    .botoes_grandes .grupo a {
-        min-height: 120px;
-        padding: 18px 14px;
-    }
-}
-
-/* ===== RODAPÉ ===== */
-footer {
-    width: 100%;
-    background-color: #0a1f44;
-    padding: 20px 16px;
-    margin-top: 32px;
-    text-align: center;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
-}
-
-footer a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px 18px;
-    background-color: #25d366;
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 0.95rem;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-footer a:hover {
-    background-color: #1ebe5d;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
-}
-
-footer #icone {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    display: block;
-}
-
-@media (max-width: 480px) {
-    footer {
-        padding: 16px 12px;
-    }
-
-    footer a {
+    .barra-botoes a,
+    .botoes_aprender a,
+    .barra-botoes button,
+    .botoes_aprender button {
         width: 100%;
-        max-width: 320px;
-        font-size: 0.9rem;
     }
-}
-#catalogos{
-    margin-top: 80px;
-    width: 100%;
-    height: auto;
-    display: flex;
-}
-@media (max-width: 480px) {
-     #catalogos{
-        margin-top: 120px;
+
+    .o_que_vender .grupo {
+        flex-direction: row;
+        gap: 8px;
     }
-  
 
-}
-.aprender{
-    margin-top: 70px;
-    width: 100%;
-    height:1000px;
-    text-align: center;
-}
-.aprender button{
-flex: 1 1 200px;        /* Faz ambos ocuparem a mesma largura e adaptarem-se */
-  background-color: #0b2240;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 14px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  margin: 10px;
- 
-}
-@media (max-width: 480px) {
-     .aprender button{
-        width: 90%;
+    .o_que_vender a {
+        width: auto;
+        min-width: 112px;
     }
-   
-}
-   /*CONFIGURAÇÃO DE VIDEOS*/
- .aprender {
-            margin-bottom: 10px !important;
-            padding-bottom: 0 !important;
-            height: auto !important;
-            min-height: unset !important;
-        }
 
-        /* Container que segura os 4 vídeos */
-        .secao-videos {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2%;
-            padding: 10px 20px 20px 20px;
-            margin-top: 0;
-            width: 100%;
-            box-sizing: border-box;
-        }
+    .o_que_vender button {
+        width: 100%;
+        padding: 8px 6px;
+        font-size: 0.72rem;
+    }
 
-        /* Cartão de cada vídeo (22% cada) */
-      .video-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    overflow: hidden;
-}
+    .botoes_catalogos .grupo {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
 
-.video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
+    .botoes_catalogos a {
+        max-width: 100%;
+        min-height: 125px;
+        padding: 10px 8px;
+    }
 
-/* Botão de maximizar */
-.btn-maximizar {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 10;
-    background: rgba(0, 0, 0, 0.72);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.15s ease;
-}
+    .botoes_catalogos img {
+        width: 52px;
+        height: 52px;
+    }
 
-.btn-maximizar:hover {
-    background: rgba(0, 0, 0, 0.92);
-    transform: scale(1.04);
-}
-
-/* Quando o wrapper entra em tela cheia */
-.video-wrapper:fullscreen,
-.video-wrapper:-webkit-full-screen {
-    width: 100vw;
-    height: 100vh;
-    aspect-ratio: auto;
+    .botoes_catalogos a span {
+        font-size: 0.85rem;
+    }
 }
