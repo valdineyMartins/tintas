@@ -8,114 +8,88 @@
 </head>
 <body>
 
-    <!-- TELA DE LOGIN -->
-    <div id="tela-login" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
-        <div class="caixa-login">
-            <h2 id="titulo-login">Acesso Restrito</h2>
-
-            <!-- Espaço para o Avatar -->
-            <img src="logo_tintas.png" alt="Foto de Avatar" class="foto-avatar">
-
-            <p>Digite a senha para acessar os catálogos e manuais.</p>
-            <input
-                type="password"
-                id="campo-senha"
-                placeholder="Digite a senha"
-                aria-label="Digite a senha"
-                autocomplete="current-password"
-                enterkeyhint="go"
-                onkeypress="verificarEnter(event)"
-            >
-            <button type="button" onclick="validarSenha()">Entrar</button>
-
-            <p id="mensagem-erro" role="alert">Senha incorreta. Tente novamente.</p>
-
-            <div style="margin-top: 18px;">
-                <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
-                    Solicitar acesso <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- CONTEÚDO ORIGINAL DO SITE -->
     <div id="conteudo-site">
         <!-- MENU DE NAVEGAÇÃO -->
         <nav aria-label="Menu principal">
             <ul>
                 <li><a href="index.html">Início</a></li>
-                <li><a href="catalogos.html">Catálogos</a></li>
+                <li><a href="catalogos.html"rel="noopener noreferrer">Catálogos</a></li>
                 <li><a href="https://valdineymartins.github.io/pintores/" target="_blank" rel="noopener noreferrer">Pintores</a></li>
-                <li><a href="aprender.html">Aprender</a></li>
-                <li><a href="campanhas.html">Campanhas</a></li>
-                
+                <li><a href="aprender.html" rel="noopener noreferrer">Aprender</a></li>
+                <li><a href="campanhas.html" rel="noopener noreferrer">Campanhas</a></li>
             </ul>
         </nav>
 
-           <!-- DICAS-->
+        <h3>O que o seu cliente deseja?</h3>
+
         <div class="dicas">
-            <h4>O que o cliente pretende pintar?</h4>
-            <ul>
-                <li><a href="https://drive.google.com/file/d/1LC2dZ9l42vW2HPmPMN5E8ZG_dCpvs021/view?usp=drive_link">Paredes</a></li>
-                <li><a href="catalogos.html">Pisos</a></li>
-                <li><a href="https://drive.google.com/file/d/1oBl-8DFOD0hoOFboeTwlZXruDD5tH_Yu/view?usp=drive_link">Madeirras e Metais</a></li>
-                <li><a href="https://drive.google.com/file/d/1SesJAqELk_6LoJ1LEfNj-DVen1hFHH_S/view?usp=drive_link">Madeiras</a></li>
-                
-                
-            </ul>
+            <a href="https://drive.google.com/file/d/1z55mf3vzqL6AHHFNS0bLlVx3asQm5EjN/view?usp=drive_link" target="_blank"><button type="button" onclick="mostrarDica('paredes')">Paredes e Pisos</button></a>
+            <a href="https://drive.google.com/file/d/1qt9cQSaB19MmNt7L0Xf22MjzQSrf7P1C/view?usp=drive_link" target="_blank"><button type="button" onclick="mostrarDica('metais-madeiras')">Metais e Madeiras</button></a>
+            <a href="https://drive.google.com/file/d/119oq_P0phsP85mTx8GNHnPurCl4zD-IQ/view?usp=drive_link" target="_blank"><button type="button" onclick="mostrarDica('madeiras')">Envernizar</button></a>
         </div>
 
-        <main>
-            <!-- DESTAQUES / IMAGENS -->
-            <section class="destaques" aria-label="Destaques">
-                <!--<img src="vendedores_destaque.jpg" alt="destaques">-->
-                <!--<img src="campanha_coral_churasco.jpg" alt="CoralMaster">-->
-                <img src="confraternizacao.jpeg" alt="Banner confraternizacao">
-            </section>
-        </main>
+         <div class="galeria-imagens">
+            <img src="https://drive.google.com/thumbnail?id=1DaHvSEvox24iyeVZq6RQSoC5QkO1ZcgZ&sz=w1920" alt="destaques">
+        </div>
 
-        <!-- RODAPÉ -->
-        <footer>
-            <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
-                <img id="icone" src="whatsapp.png" alt="WhatsApp"> Valdiney Martins
-            </a>
-        </footer>
+
+        <div class="galeria-imagens">
+            <img src="https://drive.google.com/thumbnail?id=18Jgz9na5Wen1qUFt8tk8IBzVlkC1tPxy&sz=w1920" alt="destaques">
+        </div>
+
+       
+        
+
+        <!--<div class="galeria-imagens">
+            <img src="https://drive.google.com/thumbnail?id=1hcK9-5vfKrXUasdhmVhKOV30cJEuf5Qb&sz=w1000" alt="destaques">
+        </div>
+
+        <div class="galeria-imagens">
+        
+        <div class="card-imagem">
+            <img src="" alt="destaques">
+        </div>-->
     </div>
+    </div>
+    <footer>
+        <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
+            <img id="icone" src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="WhatsApp"> Valdiney Martins
+        </a>
+    </footer>
 
-    <!-- SCRIPT DE CONTROLE DA SENHA -->
+    <!-- SCRIPT DE CONTROLE DE DICAS -->
     <script>
-        const SENHA_CORRETA = "tintas2026";
-
-        window.onload = function () {
-            if (sessionStorage.getItem("acessoLiberado") === "true") {
-                liberarSite();
+        const DICAS_SUPERFICIE = {
+            "paredes": {
+                badge: "Paredes",
+                titulo: "Alvenaria, reboco, massa corrida e gesso",
+                texto: "Verifique umidade, poeira e partes soltas. Em reboco novo ou fraco, aplique fundo preparador de paredes; em áreas internas ou externas, confirme o acabamento (fosco, acetinado ou semibrilho) e o rendimento por demão."
+            },
+            "pisos": {
+                badge: "Pisos",
+                titulo: "Cimento, concreto, calçadas e áreas de circulação",
+                texto: "A superfície deve estar limpa, seca e livre de óleo ou desmoldante. Em pisos porosos ou com tráfego intenso, oriente sobre diluição da 1ª demão e tempo de cura antes da circulação de pessoas ou veículos."
+            },
+            "metais-madeiras": {
+                badge: "Metais e Madeiras",
+                titulo: "Esmaltes, conversores de ferrugem e preparação mista",
+                texto: "Remova ferrugem solta, lixe para aderência e aplique primer ou fundo anticorrosivo adequado ao metal antes do esmalte sintético ou base d'água."
+            },
+            "madeiras": {
+                badge: "Madeiras",
+                titulo: "Vernizes, stains, esmaltes e proteção natural",
+                texto: "Identifique se o cliente busca realçar os veios naturais (verniz ou stain) ou cobrir totalmente (esmalte), avaliando exposição ao sol e chuva."
             }
         };
 
-        function validarSenha() {
-            const campoSenha = document.getElementById("campo-senha");
-            const senhaDigitada = campoSenha.value;
-            const mensagemErro = document.getElementById("mensagem-erro");
+        function mostrarDica(chave) {
+            const dica = DICAS_SUPERFICIE[chave];
+            if (!dica) return;
 
-            if (senhaDigitada === SENHA_CORRETA) {
-                sessionStorage.setItem("acessoLiberado", "true");
-                liberarSite();
-            } else {
-                mensagemErro.style.display = "block";
-                campoSenha.value = "";
-                campoSenha.focus();
-            }
-        }
-
-        function liberarSite() {
-            document.getElementById("tela-login").style.display = "none";
-            document.getElementById("conteudo-site").style.display = "block";
-        }
-
-        function verificarEnter(event) {
-            if (event.key === "Enter") {
-                validarSenha();
-            }
+            document.getElementById("badge-dica").textContent = dica.badge;
+            document.getElementById("titulo-dica").textContent = dica.titulo;
+            document.getElementById("texto-dica").textContent = dica.texto;
         }
     </script>
 </body>
